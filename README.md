@@ -1,4 +1,6 @@
-# RAC Rail — Project Revision Guide
+# RAC TICKET REQUESTING SYSTEM
+
+## Complete Project Revision Guide
 
 RAC Rail is a railway reservation demo built with React, Express, SQLite, and optional Redis. Customers can search trains, book a seat or join a waiting list, make a simulated UPI payment, cancel bookings, and make or respond to Side Lower RAC requests. Supervisors can monitor and manage trains, seats, users, bookings, RAC requests, payments, and transaction sagas.
 
