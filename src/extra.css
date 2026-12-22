@@ -1,0 +1,9 @@
+/* Supplementary rules kept for backwards compatibility with older classes.
+   The main design system lives in App.css. */
+
+.CurrentStatusBookingconfirm p,
+.CurrentStatusWaitingList p { margin-bottom: 0.35rem; }
+
+@media (max-width: 1000px) {
+  .UserBodyContainer { margin-top: 1.25rem; }
+}
