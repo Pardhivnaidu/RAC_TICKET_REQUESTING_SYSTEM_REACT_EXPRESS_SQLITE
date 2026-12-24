@@ -284,19 +284,7 @@ Set these in `backend/.env` when you need to change defaults:
 - Ticket printing/download is not included.
 - The seeded setup is a development demo. It is not ready to handle real passenger data or money.
 
-## 13. Interview revision notes
 
-**Why SQLite?** It keeps setup simple because the database is one local file. The backend uses transactions for booking consistency. A deployment still needs persistent storage and backups.
-
-**Why Redis?** It caches selected read-heavy train data. It is optional because SQLite remains the source of truth and the application falls back to SQLite if Redis is down.
-
-**How do you avoid double booking?** The booking service uses a SQLite immediate transaction, checks availability, and creates the hold/booking while the write lock serializes competing booking attempts.
-
-**How is access controlled?** Login issues a JWT in an HTTP-only cookie. Authentication middleware loads the user, and role middleware protects customer/supervisor routes. Ownership is checked for user-specific records such as bookings and RAC requests.
-
-**What does the saga do?** Booking and payment progress through recorded transaction steps. If a later step fails or a hold expires, compensation updates the booking and releases the seat so the system can recover.
-
-**What would you improve next?** Add travel dates, real-time updates, ticket export, and a real payment provider with explicit RAC fee rules. Before production, add HTTPS, persistent database operations/backups, production secrets, and deployment monitoring.
 
 ## 14. Deployment checklist
 
